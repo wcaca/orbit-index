@@ -1,0 +1,21 @@
+{
+  "fetched_at": "2026-01-05T00:00:00.000Z",
+  "projects": [
+    {
+      "project_id": "9001",
+      "name": "demo-project",
+      "workspace_dir": "./samples/corpus/demo-project",
+      "session_count": 12,
+      "pinned": false,
+      "hidden": false
+    },
+    {
+      "project_id": "9002",
+      "name": "demo-other",
+      "workspace_dir": "./samples/corpus/demo-other",
+      "session_count": 3,
+      "pinned": false,
+      "hidden": false
+    }
+  ]
+}

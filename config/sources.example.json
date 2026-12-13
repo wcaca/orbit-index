@@ -1,0 +1,29 @@
+{
+  "_说明": "数据源配置示例（假数据）。真实配置请放在仓库外的本地文件里。",
+  "baseDir": "..",
+  "scopes": [
+    {
+      "id": "demo-docs",
+      "label": "示例项目文档",
+      "type": "文档",
+      "owner": "demo-project",
+      "roots": [
+        {
+          "path": "./samples/corpus/demo-project/docs",
+          "recursive": true,
+          "ext": [
+            ".md"
+          ]
+        }
+      ],
+      "excludeDirs": [],
+      "excludeFiles": []
+    }
+  ],
+  "spaces": {
+    "root": "./samples/corpus/spaces"
+  },
+  "sidebarProjects": {
+    "file": "./samples/corpus/sidebar-projects.json"
+  }
+}

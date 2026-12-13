@@ -1,0 +1,11 @@
+node_modules/
+.tmp/
+index/
+*.log
+.DS_Store
+
+# 真实索引数据与本地配置一律不入库（见 CONTRIBUTING.md「数据与代码分离」）
+config/sources.json
+config/sources.local.json
+*.local.json
+data/

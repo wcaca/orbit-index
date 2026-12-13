@@ -1,0 +1,141 @@
+{
+  "_说明": "orbit-index 全部权重/阈值/衰减系数集中在本文件。改这里就能改行为；代码里不写魔法数字。",
+  "_口径": "所有量都是 [0,1] 或以小时为单位的时长；mass/gravity 越大越靠前，rotation/orbit 越小越该先复访。",
+  "params": {
+    "mass": {
+      "_说明": "质量 = 规模 + 被引用度 + 归属层级 + 近期活跃度 的线性加权",
+      "w": {
+        "size": 0.25,
+        "link": 0.25,
+        "scope": 0.25,
+        "act": 0.25
+      },
+      "scopeLevel": {
+        "ps-docs": 0.8,
+        "ps-pages": 0.7,
+        "ps-server": 0.6,
+        "space": 1,
+        "project": 0.5,
+        "mansion": 0.7,
+        "tv": 0.6
+      }
+    },
+    "gravity": {
+      "_说明": "条目对查询的牵引力：gravity = mass × (1 + w_inbound×归一化入链数)",
+      "w_inbound": 0.5,
+      "queryBoost": {
+        "_说明": "检索排序里命中分乘 (1 + β·gravity)",
+        "beta": 0.35
+      }
+    },
+    "rotation": {
+      "_说明": "自转周期（小时）= 条目年龄 ÷ 变更次数估计，钳在 [min_hours, max_hours]",
+      "min_hours": 1,
+      "max_hours": 720
+    },
+    "orbit": {
+      "_说明": "公转周期 = 轨道成员自转周期中位数 × periodFactor；轨道按归属事项划分",
+      "periodFactor": 3,
+      "min_hours": 6,
+      "max_hours": 2160,
+      "cadenceBuckets": [
+        {
+          "label": "每日回浮",
+          "max_hours": 24
+        },
+        {
+          "label": "每三日回浮",
+          "max_hours": 72
+        },
+        {
+          "label": "每周回浮",
+          "max_hours": 168
+        },
+        {
+          "label": "每月回浮",
+          "max_hours": 720
+        },
+        {
+          "label": "每季回浮",
+          "max_hours": 2160
+        }
+      ]
+    },
+    "forces": {
+      "gravity": {
+        "_说明": "长程、普遍、随质量与距离衰减：F = G·m_i·m_j/(r²+ε)",
+        "G": 1,
+        "wSemantic": 1,
+        "wStructural": 0.35,
+        "epsilon": 0.05,
+        "minSimilarity": 0.12
+      },
+      "electromagnetic": {
+        "_说明": "短程、强方向性、成键：显式指向（引用/超链接/路径包含/字段指向）。方向不可互换。",
+        "relationWeight": {
+          "import": 1,
+          "hyperlink": 0.9,
+          "path-mention": 0.7,
+          "field-pointer": 0.6,
+          "same-namespace": 0.35
+        },
+        "maxEdgesPerNode": 200
+      },
+      "strong": {
+        "_说明": "极短程、极强、不可分：同一源文件/同一记录内紧耦合的块",
+        "w": 0.9,
+        "rankDecay": 1
+      },
+      "weak": {
+        "_说明": "极短程、随机、易衰变：只是共现（同关键词/同批次/同时间窗/偶然同名）",
+        "w": 0.25,
+        "timeTauDays": 30,
+        "sameOrbitBonus": 1.4,
+        "maxCoocur": 40
+      },
+      "saturate": {
+        "_说明": "强作用饱和函数：k·x/(x+k)，防止紧耦合压过语义匹配本身",
+        "k": 0.35
+      },
+      "combine": {
+        "_说明": "合力 = 加权求和；强作用用饱和值参与",
+        "w_gravity": 1,
+        "w_electromagnetic": 1.2,
+        "w_strong": 0.8,
+        "w_weak": 0.5
+      },
+      "edge": {
+        "_说明": "成边阈值：默认按真实数据的 total 分布分位数自动定",
+        "autoThreshold": true,
+        "autoQuantile": 0.85,
+        "minTotal": 0.02,
+        "maxEdgesPerNode": 40
+      }
+    },
+    "query": {
+      "_说明": "检索排序：BM25 为主，mass/gravity 与合力只做有上限的加成",
+      "bm25": {
+        "k1": 1.2,
+        "b": 0.75
+      },
+      "gravityBoost": 0.35,
+      "forceBoostMax": 0.25,
+      "statusPenalty": {
+        "作废": 0.35,
+        "待定": 1
+      },
+      "defaultTopK": 5
+    },
+    "density": {
+      "_说明": "密度 = 每 KB 的结构化要点数；有效质量 = 质量 × (1 - densityPenalty + densityPenalty × density)",
+      "densityPenalty": 0.35,
+      "weights": {
+        "heading": 1,
+        "listItem": 1,
+        "tableRow": 0.6,
+        "codeBlock": 0.3
+      }
+    },
+    "_version": "0.1.0"
+  }
+}

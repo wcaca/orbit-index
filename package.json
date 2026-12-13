@@ -1,0 +1,27 @@
+{
+  "name": "orbit-index",
+  "version": "0.1.0",
+  "description": "确定性项目/页面索引引擎：BM25 检索 + 天体层（质量/引力/自转/公转/材质/密度）+ 四项基本力关联图。零模型调用，可复算。",
+  "type": "module",
+  "bin": {
+    "orbit-index": "./src/cli.mjs"
+  },
+  "main": "./src/index.mjs",
+  "scripts": {
+    "test": "node --test tests/",
+    "build:sample": "node src/cli.mjs build --sources config/sources.example.json --out .tmp/sample-index",
+    "query:sample": "node src/cli.mjs query 信息卡 --index .tmp/sample-index",
+    "verify": "node scripts/verify-determinism.mjs"
+  },
+  "keywords": [
+    "index",
+    "bm25",
+    "deterministic",
+    "retrieval",
+    "knowledge-index"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
