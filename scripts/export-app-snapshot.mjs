@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// orbit-index · 导出 App 快照：给个人生活 app 里的索引页用（静态文件，不改服务端接口）。
+// orbit-index · 导出 App 快照：给宿主应用里的索引页用（静态文件，不改服务端接口）。
 // 快照只含摘要级字段 + 带真实行号的 lead 片段；片段级检索仍由 CLI 承担。
 import fs from 'node:fs';
 import path from 'node:path';
